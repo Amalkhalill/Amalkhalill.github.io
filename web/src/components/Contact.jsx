@@ -1,40 +1,43 @@
-import { ArrowUpRight } from 'lucide-react';
-import { useState } from 'react';
+import { ArrowUpRight, Briefcase, Check, Code, Mail, UserRound } from 'lucide-react';
 import { person, settings } from '../lib/site.js';
 import ContactForm from './ContactForm.jsx';
 
-export default function Contact() {
-  const [from, setFrom] = useState('');
-  const hasForm = Boolean(settings.apiUrl || settings.preview);
-  const option = (value, label) => (
-    <button type="button" className="btn" aria-pressed={from === value} onClick={() => setFrom(value)}>{label}</button>
-  );
+const helpful = ['What you want to build or fix', 'What you already have, such as a design or code', 'When you need it'];
 
+const links = [
+  { label: 'Email', text: settings.email, href: settings.email && `mailto:${settings.email}`, Icon: Mail },
+  { label: 'LinkedIn', text: 'linkedin.com/in/amal-khalil-12912225b', href: 'https://www.linkedin.com/in/amal-khalil-12912225b', Icon: UserRound },
+  { label: 'GitHub', text: 'github.com/Amalkhalill', href: person.github, Icon: Code },
+  { label: 'Fiverr', text: 'Found me there? Message me on Fiverr', href: settings.fiverrUrl, Icon: Briefcase },
+].filter((link) => link.href);
+
+export default function Contact() {
   return (
     <section className="contact" id="contact">
       <div className="wrap">
         <div>
-          <h2>Tell me what you want to build</h2>
-          <p className="lead">Say what you need, what you already have and when you need it.</p>
-          {hasForm && (
-            <div className="from" role="group" aria-labelledby="from-label">
-              <strong id="from-label">Where did you find me?</strong>
-              <div className="btns">{option('fiverr', 'On Fiverr')}{option('other', 'Somewhere else')}</div>
-            </div>
-          )}
-          {(!hasForm || from === 'fiverr') && (
-            <div className="fiverr" role="status">
-              <p>If you found me on Fiverr, please send me a message there, so that everything stays in one place.</p>
-            </div>
-          )}
-        </div>
-        <div>
-          {from === 'other' && <ContactForm />}
+          <h2>Let's build something together</h2>
+          <p className="lead">Have a project, a job opportunity or a question? Send me a message and I will reply by email.</p>
+
+          <p><strong>Helpful to include</strong></p>
+          <ul className="helpful">
+            {helpful.map((item) => <li key={item}><Check size={18} aria-hidden="true" />{item}</li>)}
+          </ul>
+
           <ul className="links">
-            {settings.fiverrUrl && <li><a href={settings.fiverrUrl} target="_blank" rel="noopener">Fiverr<ArrowUpRight size={34} aria-hidden="true" /></a></li>}
-            <li><a href={person.github} target="_blank" rel="noopener">GitHub<ArrowUpRight size={34} aria-hidden="true" /></a></li>
+            {links.map(({ label, text, href, Icon }) => (
+              <li key={label}>
+                <a href={href} target="_blank" rel="noopener">
+                  <Icon size={24} aria-hidden="true" />
+                  <span><strong>{label}</strong><small>{text}</small></span>
+                  <ArrowUpRight size={24} aria-hidden="true" />
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
+
+        {settings.formKey && <ContactForm />}
       </div>
     </section>
   );

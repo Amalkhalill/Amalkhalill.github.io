@@ -43,3 +43,8 @@
   .about .wrap,.about .with-photo,.jobs>li,.card,.card:nth-of-type(even),.edu,.contact .wrap{grid-template-columns:minmax(0,1fr)}.card:nth-of-type(even) .pic{order:0}.photo{max-width:300px}
 }
 @media(max-width:560px){.stage{height:92vw}.tilt img{width:128%}.phone{width:32%}.phone.two{right:0}.more{grid-template-columns:minmax(0,1fr)}.skill-groups{gap:32px 20px}.skill-groups h3{font-size:20px;gap:9px}.skill-groups li{font-size:17px}.facts li{grid-template-columns:104px minmax(0,1fr)}.facts strong{font-size:44px}}
+.helpful { list-style: none; padding: 0; margin: 12px 0 28px; display: grid; gap: 10px; }
+.helpful li { display: flex; align-items: center; gap: 10px; }
+.contact .links a { display: grid; grid-template-columns: 24px 1fr 24px; gap: 16px; padding: 14px 4px; font-size: 20px; letter-spacing: 0; }
+.links small { display: block; font-size: 16px; font-weight: 400; overflow-wrap: anywhere; }
+.foot-links { display: flex; gap: 24px; }

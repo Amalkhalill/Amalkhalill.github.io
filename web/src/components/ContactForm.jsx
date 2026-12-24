@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { api } from '../lib/api.js';
+import { sendMessage } from '../lib/sendMessage.js';
 import { settings } from '../lib/site.js';
 
 const topics = ['React website', 'Backend or API', 'Complete web app', 'Fix or new feature', 'Job or interview', 'Something else'];
@@ -37,7 +38,7 @@ export default function ContactForm() {
     if (first) { document.getElementById(`contact-${first}`).focus(); return; }
     setState('sending');
     try {
-      if (!settings.preview) await api('/messages', { method: 'POST', body: form });
+          if (!settings.preview) await sendMessage(form);
       setForm(empty);
       setState('sent');
     } catch (failure) {
