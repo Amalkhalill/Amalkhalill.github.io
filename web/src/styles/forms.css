@@ -1,0 +1,17 @@
+.form{display:grid;gap:18px;padding:clamp(20px,2.500vw,32px);background:var(--panel);color:var(--ink);border-radius:18px;box-shadow:0 0 0 1px var(--line)}
+.contact .form{--panel:#fff;--ink:#0d1533;--soft:#47527a;--line:#b9c6ec;--error:#b3261e;--blue:#2451e6;color-scheme:light;box-shadow:0 30px 70px #0a1a5566}
+.form label{display:grid;gap:7px;font-weight:600}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.form input:not([type=checkbox]),.form select,.form textarea{width:100%;min-height:50px;padding:11px 14px;border:2px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;font-weight:400}
+.form textarea{resize:vertical}.form [aria-invalid=true]{border-color:var(--error)!important}.form .btn{justify-self:start}
+.error{color:var(--error);font-weight:600;font-size:15px}.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.tick{display:flex!important;align-items:center;gap:10px!important;min-height:44px}.tick input{width:20px;height:20px;accent-color:var(--btn)}
+.admin{max-width:1000px;min-height:100vh;margin:auto;padding:32px 16px 80px}.admin h1{font-size:34px}
+.login{display:grid;place-content:center;grid-template-columns:minmax(0,420px)}
+.admin-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}
+.tabs,.acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.tabs{margin-bottom:24px}
+.small-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:10px;background:none;font-weight:600;text-decoration:none}.small-btn:hover{border-color:var(--blue)}
+.small-btn[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:#fff}.small-btn.danger{background:#b3261e;border-color:#b3261e;color:#fff}
+.inbox,.rows{display:grid;gap:12px;margin-top:20px}.inbox li,.row{padding:18px 20px;border-radius:14px;background:var(--band)}.inbox .new{box-shadow:inset 0 0 0 2px var(--blue)}
+.who{display:flex;flex-wrap:wrap;gap:4px 18px}.who span,.who time,.row span{color:var(--soft)}.inbox p{margin:12px 0 16px;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.row{display:flex;align-items:center;gap:14px;padding-block:10px}.row strong{margin-right:auto}
+@media(max-width:560px){.pair{grid-template-columns:minmax(0,1fr)}}

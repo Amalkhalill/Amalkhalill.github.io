@@ -1,0 +1,162 @@
+{
+  "projects": [
+    {
+      "slug": "edulms",
+      "title": "EduLMS",
+      "summary": "One learning platform that several schools can share, with each school seeing only its own data.",
+      "problem": "Schools handle classes, subjects, assignments, exams and announcements in different places. EduLMS puts them in one system, where the super admin, school admin, teacher and student each see only what they need.",
+      "features": [
+        "Dashboards for super admin, school admin, teacher and student",
+        "Assignments, quizzes and timed exams, with automatic marking for objective questions",
+        "Project groups, a gradebook and results that the teacher releases",
+        "Live notifications and announcements for a school, class or role"
+      ],
+      "role": "I worked on the REST APIs, the React dashboards and assessment screens, login and role-based access, file uploads, live notifications, and the database migrations and constraints.",
+      "challenges": [
+        { "title": "A fair exam timer", "text": "A clock in the browser can be changed. The server stores when each attempt ends, and a background job submits it when the time is over, even if the page is closed." },
+        { "title": "Locking the dashboard during an exam", "text": "While an exam with the lock is running, only the exam stays open. A database rule allows just one locked attempt for each student at a time." },
+        { "title": "Keeping schools apart", "text": "Every record belongs to a school. The server takes the school from the saved class, never from what the browser sends." }
+      ],
+      "tech": ["React", "Node.js", "Express", "PostgreSQL", "Sequelize", "Socket.IO"],
+      "images": [
+        { "src": "images/lms-student.webp", "caption": "Student dashboard" },
+        { "src": "images/lms-quiz.webp", "caption": "Timed quiz" },
+        { "src": "images/lms-teacher.webp", "caption": "Teacher dashboard" },
+        { "src": "images/lms-classes.webp", "caption": "Class management" }
+      ],
+      "demo": "quiz",
+      "note": "",
+      "github": "",
+      "live": "",
+      "featured": true,
+      "visible": true,
+      "order": 1
+    },
+    {
+      "slug": "dealdrop",
+      "title": "DealDrop",
+      "summary": "Flash deals that go live at an exact time. Customers reserve a unit, then pay before their hold runs out.",
+      "problem": "When a limited deal opens, everyone clicks in the same second. A simple shop can sell more units than it has, or charge a customer twice. DealDrop is designed so that neither can happen.",
+      "features": [
+        "Deals that open and close at an exact time, with live stock updates",
+        "Timed holds, a waitlist and a mock checkout",
+        "Double clicks and retries never create a second reservation",
+        "Staff screens for deals, analytics and stock checks"
+      ],
+      "role": "I wrote the system design and set the rules. The code was built with AI assistance from that design. I reviewed each batch, ran the tests and studied the main flows.",
+      "challenges": [
+        { "title": "Never selling more than the stock", "text": "One database update takes the units only if enough are left, and a database rule refuses negative stock. In a load test with 1,000 customers and 50 units, nothing was oversold." },
+        { "title": "Payments that do not answer", "text": "A timeout is not a refusal. The units stay held while a background worker asks the payment service what happened, so nobody loses a unit they paid for." },
+        { "title": "The same click sent twice", "text": "Each request carries its own key. When the same key comes again, the server returns the first answer instead of doing the work again." }
+      ],
+      "tech": ["React", "Node.js", "Express", "PostgreSQL", "Redis", "BullMQ", "Docker"],
+      "images": [
+        { "src": "images/dd-deals.webp", "caption": "Live deals" },
+        { "src": "images/dd-deal.webp", "caption": "Reserving a unit" },
+        { "src": "images/dd-recon.webp", "caption": "Stock check for staff" }
+      ],
+      "demo": "rush",
+      "note": "",
+      "github": "",
+      "live": "",
+      "featured": true,
+      "visible": true,
+      "order": 2
+    },
+    {
+      "slug": "lab-chatbot",
+      "title": "Lab Support Chatbot",
+      "summary": "A chat assistant on a diagnostic lab website that answers common questions and guides visitors to the next step.",
+      "problem": "A lab gets the same questions all day: timings, tests, reports, bookings. The chatbot answers them at once and opens a support ticket when a person is needed.",
+      "features": [
+        "Guided chat for tests, appointments, reports and support",
+        "Answers from an FAQ list that staff can edit",
+        "Support tickets with categories",
+        "Admin panel for FAQs, tickets and conversations"
+      ],
+      "role": "I built the guided chat flows, the booking and ticket steps, the chat history and the admin panel with login.",
+      "challenges": [
+        { "title": "Remembering where the visitor is", "text": "A booking takes several messages. The server saves the current step and the answers with the conversation, so the chat continues from the right place." },
+        { "title": "One assistant, two channels", "text": "Website and WhatsApp messages use the same chat logic, with one identity for each visitor. The website chat works, and the WhatsApp part is still in testing." }
+      ],
+      "tech": ["React", "Node.js", "Express", "PostgreSQL", "Sequelize"],
+      "images": [
+        { "src": "images/lab-chat.webp", "caption": "Chat assistant" },
+        { "src": "images/lab-home.webp", "caption": "Lab website" },
+        { "src": "images/lab-faqs.webp", "caption": "FAQ admin" }
+      ],
+      "demo": "chat",
+      "note": "",
+      "github": "",
+      "live": "",
+      "featured": true,
+      "visible": true,
+      "order": 3
+    },
+    {
+      "slug": "smart-control-system",
+      "title": "Smart Control System",
+      "summary": "My final year project. It controls a computer with hand gestures in front of the webcam and with voice commands.",
+      "problem": "",
+      "features": [],
+      "role": "",
+      "challenges": [],
+      "tech": ["Python", "OpenCV", "MediaPipe", "PyAutoGUI"],
+      "images": [],
+      "demo": "",
+      "note": "",
+      "github": "",
+      "live": "",
+      "featured": false,
+      "visible": true,
+      "order": 4
+    },
+    {
+      "slug": "paradise-nursery",
+      "title": "Paradise Nursery",
+      "summary": "An online plant shop, the final project of IBM's React course.",
+      "problem": "",
+      "features": [],
+      "role": "",
+      "challenges": [],
+      "tech": ["React", "JavaScript"],
+      "images": [],
+      "demo": "",
+      "note": "",
+      "github": "",
+      "live": "",
+      "featured": false,
+      "visible": true,
+      "order": 5
+    }
+  ],
+  "skills": [
+    { "name": "React", "group": "Frontend", "order": 1 },
+    { "name": "JavaScript (ES6+)", "group": "Frontend", "order": 2 },
+    { "name": "HTML5", "group": "Frontend", "order": 3 },
+    { "name": "CSS3", "group": "Frontend", "order": 4 },
+    { "name": "React Router", "group": "Frontend", "order": 5 },
+    { "name": "React Query", "group": "Frontend", "order": 6 },
+    { "name": "Node.js", "group": "Backend", "order": 1 },
+    { "name": "Express.js", "group": "Backend", "order": 2 },
+    { "name": "REST APIs", "group": "Backend", "order": 3 },
+    { "name": "JWT login", "group": "Backend", "order": 4 },
+    { "name": "Socket.IO", "group": "Backend", "order": 5 },
+    { "name": "Python", "group": "Backend", "order": 6 },
+    { "name": "PostgreSQL", "group": "Database", "order": 1 },
+    { "name": "MongoDB", "group": "Database", "order": 2 },
+    { "name": "MySQL", "group": "Database", "order": 3 },
+    { "name": "Redis", "group": "Database", "order": 4 },
+    { "name": "Sequelize", "group": "Database", "order": 5 },
+    { "name": "Git", "group": "Tools", "order": 1 },
+    { "name": "GitHub", "group": "Tools", "order": 2 },
+    { "name": "Docker", "group": "Tools", "order": 3 },
+    { "name": "Postman", "group": "Tools", "order": 4 },
+    { "name": "Vite", "group": "Tools", "order": 5 }
+  ],
+  "certificates": [
+    { "title": "Developing Front-End Apps with React", "issuer": "IBM, on Coursera", "date": "November 2026", "url": "https://coursera.org/verify/CJER6TORYH47", "order": 1 },
+    { "title": "Mastering AI and Prompt Engineering", "issuer": "Kavskills", "date": "December 2024", "url": "", "order": 2 },
+    { "title": "Advanced Python Programming and Applications", "issuer": "PNY Trainings", "date": "August 2024", "url": "", "order": 3 }
+  ]
+}
